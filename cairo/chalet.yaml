@@ -5,7 +5,7 @@ externalDependencies:
   cairo:
     repository: https://gitlab.freedesktop.org/cairo/cairo
     # tag: 1.18.4
-    commit: "ca8e5a038d34"
+    commit: "2b02ee86bd15"
     kind: git
 targets:
   cairo:

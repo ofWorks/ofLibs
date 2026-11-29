@@ -3,7 +3,7 @@ version: "1.0"
 externalDependencies:
   pffft:
     repository: https://github.com/marton78/pffft
-    commit: "bffd965c3b07"
+    commit: "7b366d025dd3"
     kind: git
     # Add a patch to disable problematic builds
 targets:

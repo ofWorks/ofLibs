@@ -3,7 +3,7 @@ version: 1.2.0
 externalDependencies:
   brotli:
     repository: https://github.com/google/brotli
-    commit: "a5a900789ccb"
+    commit: "717514a67b3f"
     # tag: v1.2.0
     kind: git
 

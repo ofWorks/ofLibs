@@ -3,7 +3,7 @@ version: "1.0"
 externalDependencies:
   cpp-httplib:
     repository: https://github.com/yhirose/cpp-httplib
-    commit: "4995333ef2c8"
+    commit: "c76e1b6a98ae"
     # tag: v0.30.2
     kind: git
 
