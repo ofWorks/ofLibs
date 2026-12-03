@@ -25,7 +25,7 @@ version: "1.0"
 externalDependencies:
   dawnDynamic:
     repository: https://github.com/google/dawn.git
-    commit: "afdeef949122"
+    commit: "654d12f2f23c"
     kind: git
 
 targets:

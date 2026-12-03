@@ -3,7 +3,7 @@ version: "0.0.1"
 externalDependencies:
   poco:
     repository: https://github.com/pocoproject/poco
-    commit: "15e1e27500da"
+    commit: "c061ca90e92a"
     kind: git
 targets:
   poco:

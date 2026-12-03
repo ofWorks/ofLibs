@@ -18,7 +18,7 @@ externalDependencies:
 
   lcms2:
     repository: https://github.com/mm2/Little-CMS
-    commit: "261092a3f002"
+    commit: "5fc56f3e9890"
     # commit: e8b6135
     # repository: https://github.com/ofworks/Little-CMS
     # commit: b6204a0f2057
@@ -33,7 +33,7 @@ externalDependencies:
     # repository: https://github.com/ofworks/zstd/
     # commit: dfdbc30b693d
     repository: https://github.com/facebook/zstd/
-    commit: "e50cdb0d407f"
+    commit: "f8ebfae68b26"
     kind: git
 
   bzip2:
@@ -45,23 +45,23 @@ externalDependencies:
   lz4:
     repository: https://github.com/lz4/lz4
     kind: git
-    commit: "e71b42669893"
+    commit: "e5b2e895af6f"
 
   deflate:
     repository: https://github.com/ebiggers/libdeflate
-    commit: "d9561232b4c1"
+    commit: "d168ceba9e89"
     # tag: v1.25
     kind: git
 
   webp:
     repository: https://github.com/webmproject/libwebp
-    commit: "d7bc35d2a5df"
+    commit: "b7bd6648c98d"
     # tag: v1.6.0
     kind: git
 
   mango:
     repository: https://github.com/t0rakka/mango
-    commit: "239ca86b6985"
+    commit: "6b7c98a22006"
     kind: git
 
 targets:

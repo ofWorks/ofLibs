@@ -4,7 +4,7 @@ externalDependencies:
   rtAudio:
     repository: https://github.com/thestk/rtaudio
     # tag: 6.0.1
-    commit: "8ce4f2635a3b"
+    commit: "8dff74cc3f40"
     kind: git
 targets:
   rtAudio:
