@@ -4,7 +4,7 @@ externalDependencies:
   uriparser:
     repository: https://github.com/uriparser/uriparser
     # tag: uriparser-0.9.9
-    commit: "abb9f328ae83"
+    commit: "f52d237c287a"
     kind: git
 targets:
   uriparser:

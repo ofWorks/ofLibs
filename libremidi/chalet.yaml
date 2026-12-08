@@ -3,7 +3,7 @@ version: "1.0"
 externalDependencies:
   libremidi:
     repository: https://github.com/celtera/libremidi
-    commit: "bac20b601335"
+    commit: "01d8ad545901"
     kind: git
 
 targets:

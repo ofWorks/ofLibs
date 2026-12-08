@@ -3,7 +3,7 @@ version: 0.9.0
 externalDependencies:
   yaml-cpp:
     repository: https://github.com/jbeder/yaml-cpp/
-    commit: "742e80088f54"
+    commit: "ea41c141deaf"
     kind: git
 targets:
   yaml-cpp:
