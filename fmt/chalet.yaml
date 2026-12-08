@@ -4,7 +4,7 @@ version: 0.11.0
 externalDependencies:
   fmt:
     repository: https://github.com/fmtlib/fmt
-    commit: "5d9b06707e21"
+    commit: "28adc2b4d4b8"
     kind: git
 
 targets:

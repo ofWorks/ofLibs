@@ -3,7 +3,7 @@ version: 4.13.0
 externalDependencies:
   opencv:
     repository: https://github.com/opencv/opencv
-    commit: "09eecc51c97d"
+    commit: "8e2d242b0c31"
     kind: git
     # tag: 4.13.0
 
