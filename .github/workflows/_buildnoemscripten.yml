@@ -221,7 +221,8 @@ jobs:
 
       - name: LS check built lib
         run: |
-          unzip dist/*.zip
+          # cmake -E tar reads zip on every runner; Windows images have no unzip
+          cmake -E tar xf dist/*.zip
           ls -alfR dist
 
       - name: Check Static Lib minos / MACOSX_DEPLOYMENT_TARGET
