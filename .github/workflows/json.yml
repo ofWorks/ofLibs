@@ -15,3 +15,4 @@ jobs:
     with: { lib: json, version: v2.0 }
     secrets: inherit
 # bump 2026-07-24: rebuild on windows-2022 (MSVC 14.4x) runner pin
+# bump 2026-12-11: rerun with cmake -E tar build check (Windows has no unzip); macOS runner capacity

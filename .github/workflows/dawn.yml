@@ -44,3 +44,4 @@ jobs:
           ]',
       }
     secrets: inherit
+# bump 2026-12-11: rerun with cmake -E tar build check (Windows has no unzip); macOS runner capacity

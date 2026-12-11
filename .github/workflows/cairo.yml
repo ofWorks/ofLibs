@@ -210,3 +210,4 @@ jobs:
           mv dist/${{ github.workflow }}.zip ofLibs_${{ github.workflow }}_${{ matrix.platform }}.zip
           ls -alF *.zip
           gh release upload v0.12.3 *.zip --clobber
+# bump 2026-12-11: rerun with cmake -E tar build check (Windows has no unzip); macOS runner capacity
