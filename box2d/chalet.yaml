@@ -4,7 +4,7 @@ version: 3.1.1
 externalDependencies:
   box2d:
     repository: https://github.com/erincatto/box2d
-    commit: "4f5245d96d23"
+    commit: "1b7aa84014e4"
     kind: git
 
 targets:
