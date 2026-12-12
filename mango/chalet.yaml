@@ -45,7 +45,7 @@ externalDependencies:
   lz4:
     repository: https://github.com/lz4/lz4
     kind: git
-    commit: "cb916d702af4"
+    commit: "d1a3191d4ba6"
 
   deflate:
     repository: https://github.com/ebiggers/libdeflate
