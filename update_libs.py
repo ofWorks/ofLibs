@@ -9,6 +9,10 @@ Update chalet.yaml dependencies to the latest commit of their remote default bra
 By default this updates the YAML files in place. Use --check to only report what is
 outdated, or --dry-run to preview changes without writing them. Dependencies marked
 with a `# pinned` comment are never updated.
+
+By default only Braid libs are touched (libs whose workflow `version` input includes
+`braid`, shared libs included), because every recipe change triggers a full CI matrix.
+Pass `--release v2.0` for the ofWorks libs or `--release all` for every recipe.
 """
 
 import argparse
@@ -261,11 +265,33 @@ def update_yaml_file(filepath: Path, dep_name: str, latest_commit: str) -> bool:
         return False
 
 
-def gather_results(workers: int, progress: bool = True) -> list[dict]:
-    """Check every git dependency across all chalet.yaml files."""
+def release_tags_by_lib() -> dict[str, set[str]]:
+    """Map lib -> release tags, from the `lib`/`version` inputs of the active workflows.
+
+    Workflows in .github/workflows/_disabled/ don't run, so their libs aren't listed.
+    """
+    libs: dict[str, set[str]] = {}
+    for wf in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        try:
+            data = yaml.safe_load(wf.read_text()) or {}
+        except yaml.YAMLError as e:
+            print(f"Warning: could not parse {wf.name}: {e}", file=sys.stderr)
+            continue
+        for job in (data.get("jobs") or {}).values():
+            inputs = (job or {}).get("with") or {}
+            if "lib" in inputs and "version" in inputs:
+                libs.setdefault(str(inputs["lib"]), set()).update(str(inputs["version"]).split())
+    return libs
+
+
+def gather_results(workers: int, release: str, progress: bool = True) -> list[dict]:
+    """Check every git dependency in the chalet.yaml files of the selected release."""
     chalet_files = sorted(ROOT.glob("*/chalet.yaml"))
+    if release != "all":
+        tags = release_tags_by_lib()
+        chalet_files = [f for f in chalet_files if release in tags.get(f.parent.name, set())]
     if not chalet_files:
-        print("No chalet.yaml files found!", file=sys.stderr)
+        print(f"No chalet.yaml files found for release '{release}'!", file=sys.stderr)
         sys.exit(1)
 
     all_deps = [d for f in chalet_files for d in parse_chalet_yaml(f)]
@@ -275,7 +301,7 @@ def gather_results(workers: int, progress: bool = True) -> list[dict]:
 
     total = len(all_deps)
     if progress:
-        print(f"ofLibs — checking {total} dependencies across {len(chalet_files)} files...", file=sys.stderr)
+        print(f"ofLibs [{release}] — checking {total} dependencies across {len(chalet_files)} files...", file=sys.stderr)
 
     results = []
     with ThreadPoolExecutor(max_workers=workers) as executor:
@@ -389,9 +415,14 @@ def main():
     parser.add_argument("--json", action="store_true", help="Output raw results as JSON")
     parser.add_argument("--verbose", "-v", action="store_true", help="With --check, also list up-to-date/pinned deps")
     parser.add_argument("--workers", "-w", type=int, default=10, help="Parallel workers (default: 10)")
+    parser.add_argument(
+        "--release", "-r", default="braid",
+        help="Only libs whose workflow uploads to this release: braid (default), v2.0, "
+             "or 'all' for every recipe, disabled ones included",
+    )
     args = parser.parse_args()
 
-    results = gather_results(args.workers, progress=not args.json)
+    results = gather_results(args.workers, args.release, progress=not args.json)
 
     if args.json:
         print(json.dumps(results, indent=2))

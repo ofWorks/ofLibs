@@ -20,7 +20,7 @@ only holds build recipes.
   `meson`.
 - `.github/workflows/_disabled/`: workflows for libs nobody downloads right now. GitHub
   doesn't run workflows in subfolders, so moving one back up re-enables it.
-- `update_libs.py`: bumps each `externalDependencies` commit to the remote default branch tip.
+- `update_libs.py`: bumps `externalDependencies` commits to the remote default branch tip (Braid libs by default; `--release v2.0` or `all`).
 - `clean_libs.py`: deletes local build artifacts. It only reports unless `--yes` is passed.
 
 ## Releases
@@ -47,6 +47,11 @@ uv run update_libs.py --check     # report what is outdated
 uv run update_libs.py --dry-run   # preview edits
 uv run update_libs.py             # write them
 ```
+By default only Braid libs are bumped: those whose workflow `version` includes `braid`,
+shared libs too. Every recipe change starts a full CI matrix, and ofWorks libs don't need
+frequent updates. Use `--release v2.0` for the ofWorks libs or `--release all` for every
+recipe (disabled ones included). Membership is read from the workflows' `lib`/`version`
+inputs, so there is no separate list to keep in sync.
 Any dependency whose `commit:` line ends in `# pinned` is skipped. Don't remove that marker
 just to make a bump go through.
 
