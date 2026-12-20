@@ -7,7 +7,7 @@ name: update-braid
 
 on:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "33 4 * * *"  # 4′33″, for John Cage
   workflow_dispatch:
 
 permissions:

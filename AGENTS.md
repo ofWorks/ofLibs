@@ -21,7 +21,7 @@ only holds build recipes.
 - `.github/workflows/_disabled/`: workflows for libs nobody downloads right now. GitHub
   doesn't run workflows in subfolders, so moving one back up re-enables it.
 - `update_libs.py`: bumps `externalDependencies` commits to the remote default branch tip (Braid libs by default; `--release v2.0` or `all`).
-- `.github/workflows/update-braid.yml`: daily cron (05:00 UTC, also runnable by hand) that
+- `.github/workflows/update-braid.yml`: daily cron (04:33 UTC, also runnable by hand) that
   runs `update_libs.py`, commits the bump to main as `github-actions[bot]` and starts the
   workflows of the bumped libs and their dependents with `gh workflow run`.
 - `rebuild_list.py`: given changed libs, prints them and the libs that build them from source
