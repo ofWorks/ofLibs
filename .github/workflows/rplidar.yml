@@ -1,6 +1,7 @@
 name: rplidar
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - rplidar/**

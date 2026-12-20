@@ -1,8 +1,11 @@
 name: mango
 
 on:
+  workflow_dispatch:
   push:
     paths:
+      - fmt/**
+      - zlib-ng/**
       - mango/**
       - .github/workflows/mango.yml
 

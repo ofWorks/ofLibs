@@ -2,6 +2,7 @@ name: yaml-cpp
 # 001
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - .github/workflows/yaml-cpp.yml

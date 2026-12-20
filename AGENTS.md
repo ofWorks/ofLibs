@@ -21,6 +21,11 @@ only holds build recipes.
 - `.github/workflows/_disabled/`: workflows for libs nobody downloads right now. GitHub
   doesn't run workflows in subfolders, so moving one back up re-enables it.
 - `update_libs.py`: bumps `externalDependencies` commits to the remote default branch tip (Braid libs by default; `--release v2.0` or `all`).
+- `.github/workflows/update-braid.yml`: daily cron (05:00 UTC, also runnable by hand) that
+  runs `update_libs.py`, commits the bump to main as `github-actions[bot]` and starts the
+  workflows of the bumped libs and their dependents with `gh workflow run`.
+- `rebuild_list.py`: given changed libs, prints them and the libs that build them from source
+  (`libs=` / `rebuild=`), keeping only libs with a top-level workflow. Used by `update-braid.yml`.
 - `clean_libs.py`: deletes local build artifacts. It only reports unless `--yes` is passed.
 
 ## Releases
@@ -55,8 +60,15 @@ inputs, so there is no separate list to keep in sync.
 Any dependency whose `commit:` line ends in `# pinned` is skipped. Don't remove that marker
 just to make a bump go through.
 
+`update-braid.yml` does this for the Braid libs every day. Pushes made with `GITHUB_TOKEN`
+don't trigger other workflows, so it starts each lib's workflow with `gh workflow run`, which
+needs `workflow_dispatch:` in that workflow's `on:`. Braid libs and their dependents have it;
+a new Braid lib's workflow needs it too.
+
 **Rebuild a lib without changing its recipe:** commit a dated comment at the end of its
-workflow (e.g. `# bump YYYY-MM-DD: <reason>`). The push triggers CI.
+workflow (e.g. `# bump YYYY-MM-DD: <reason>`). The push triggers CI. For a workflow with
+`workflow_dispatch:`, `gh workflow run <lib>.yml --ref main` (or *Run workflow* on GitHub) does
+the same without a commit.
 
 **Build locally:** `cd <lib> && chalet configure --toolchain <toolchain> && chalet bundle`.
 This produces `dist/*.zip`. Toolchains: `apple-llvm` (macOS), `llvm` (Linux), `vs-stable`
@@ -98,6 +110,11 @@ that would be a bit faster:
   first or whether a release asset is stale or missing.
 - A dependency bump that breaks a dependent lib's API fails that lib's CI in the same push,
   instead of hiding behind an old release asset.
+
+A dependent's workflow lists the dependency's folder in its `push.paths` (`zlib-ng/**` in
+`mango.yml`, `opencv.yml`, `assimp.yml`; `fmt/**` in `mango.yml`), so a push that changes the
+dependency rebuilds the dependents too. Add it when you add a `chaletProject` target.
+`update-braid.yml` reads the same relation from the recipes (`rebuild_list.py`).
 
 If build time becomes a problem, cache the dependency's build (e.g. `actions/cache` keyed on its
 pinned commit) instead.

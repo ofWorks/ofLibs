@@ -1,6 +1,7 @@
 name: libremidi
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - libremidi/**

@@ -6,6 +6,7 @@ name: dawn
 # up, so we pass a restricted `platforms` set to the shared _build.yml.
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - dawn/**

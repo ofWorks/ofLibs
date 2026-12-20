@@ -1,8 +1,10 @@
 name: assimp
 
 on:
+  workflow_dispatch:
   push:
     paths:
+      - zlib-ng/**
       - .github/workflows/assimp.yml
       - assimp/**
 

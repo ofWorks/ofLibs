@@ -1,6 +1,7 @@
 name: jolt
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - jolt/**

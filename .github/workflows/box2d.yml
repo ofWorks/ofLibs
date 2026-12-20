@@ -1,6 +1,7 @@
 name: box2d
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - box2d/**

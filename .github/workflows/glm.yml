@@ -1,6 +1,7 @@
 name: glm
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - glm/**

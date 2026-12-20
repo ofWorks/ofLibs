@@ -1,0 +1,77 @@
+name: update-braid
+
+# Daily bump of the Braid libs' upstream commits (update_libs.py), committed to main.
+# A push made with GITHUB_TOKEN doesn't start other workflows, so the per-lib workflows
+# of the bumped libs, and of libs that build them from source (rebuild_list.py), are
+# started with `gh workflow run` instead.
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-braid
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    # Nothing is compiled here, so the ubuntu-22.04 glibc pin doesn't apply.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Bump Braid libs
+        run: uv run update_libs.py
+
+      - name: Find libs to build
+        id: libs
+        run: |
+          changed=$(git diff --name-only -- '*/chalet.yaml' | cut -d/ -f1 | sort -u)
+          uv run rebuild_list.py $changed | tee -a "$GITHUB_OUTPUT"
+
+      - name: Commit and push
+        if: steps.libs.outputs.libs != ''
+        env:
+          LIBS: ${{ steps.libs.outputs.libs }}
+          REBUILD: ${{ steps.libs.outputs.rebuild }}
+        run: |
+          msg="bump braid libs: $LIBS"
+          [ -n "$REBUILD" ] && msg="$msg (rebuild: $REBUILD)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*/chalet.yaml'
+          git commit -m "$msg"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Start lib builds
+        if: steps.libs.outputs.libs != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIBS: ${{ steps.libs.outputs.libs }}
+          REBUILD: ${{ steps.libs.outputs.rebuild }}
+        run: |
+          for lib in $LIBS $REBUILD; do
+            gh workflow run "$lib.yml" --ref main
+          done
+          {
+            echo "### Braid libs bumped"
+            echo
+            echo '```'
+            git show --stat --format='%s' HEAD
+            echo '```'
+            echo
+            echo "Started builds: $LIBS $REBUILD"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Nothing to do
+        if: steps.libs.outputs.libs == ''
+        run: echo "All Braid libs are up to date." >> "$GITHUB_STEP_SUMMARY"

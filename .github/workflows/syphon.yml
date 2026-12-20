@@ -1,6 +1,7 @@
 name: syphon
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - syphon/**
