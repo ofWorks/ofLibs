@@ -55,13 +55,13 @@ externalDependencies:
 
   webp:
     repository: https://github.com/webmproject/libwebp
-    commit: "8d94efee919e"
+    commit: "47c87e57e1b1"
     # tag: v1.6.0
     kind: git
 
   mango:
     repository: https://github.com/t0rakka/mango
-    commit: "9f44a9a2fc76"
+    commit: "2924cc98a9a1"
     kind: git
 
 targets:
