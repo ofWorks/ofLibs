@@ -4,7 +4,7 @@ version: 5.6.0
 externalDependencies:
   jolt:
     repository: https://github.com/jrouwe/JoltPhysics
-    commit: "db80c26d7d06"
+    commit: "44fbfa7b3fa6"
     kind: git
 
 targets:
