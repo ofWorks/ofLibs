@@ -4,15 +4,20 @@ name: update-braid
 # A push made with GITHUB_TOKEN doesn't start other workflows, so the per-lib workflows
 # of the bumped libs, and of libs that build them from source (rebuild_list.py), are
 # started with `gh workflow run` instead.
+#
+# It then restarts builds that never completed, mostly macOS jobs GitHub found no runner for
+# (retry_builds.py). The second daily run does only that part.
 
 on:
   schedule:
     - cron: "33 4 * * *"  # 4′33″, for John Cage
+    - cron: "33 16 * * *"  # retry only, see the `if:` on the bump step
   workflow_dispatch:
 
 permissions:
   contents: write
   actions: write
+  checks: read  # retry_builds.py reads job annotations
 
 concurrency:
   group: update-braid
@@ -25,10 +30,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # retry_builds.py compares recipes with older commits
 
       - uses: astral-sh/setup-uv@v7
 
+      # Skipping this on the retry-only run leaves nothing changed, so the steps up to
+      # "Nothing to do" have no libs to work on.
       - name: Bump Braid libs
+        if: github.event.schedule != '33 16 * * *'
         run: uv run update_libs.py
 
       - name: Find libs to build
@@ -74,4 +84,12 @@ jobs:
 
       - name: Nothing to do
         if: steps.libs.outputs.libs == ''
-        run: echo "All Braid libs are up to date." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "No Braid libs bumped." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retry unfinished builds
+        shell: bash  # turns on pipefail, so tee doesn't hide a failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIBS: ${{ steps.libs.outputs.libs }}
+          REBUILD: ${{ steps.libs.outputs.rebuild }}
+        run: uv run retry_builds.py $LIBS $REBUILD | tee -a "$GITHUB_STEP_SUMMARY"

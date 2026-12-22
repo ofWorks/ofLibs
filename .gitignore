@@ -17,3 +17,4 @@ Release/**
 **/install/**
 **/Release/**
 clone/
+__pycache__/

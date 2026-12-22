@@ -23,9 +23,13 @@ only holds build recipes.
 - `update_libs.py`: bumps `externalDependencies` commits to the remote default branch tip (Braid libs by default; `--release v2.0` or `all`).
 - `.github/workflows/update-braid.yml`: daily cron (04:33 UTC, also runnable by hand) that
   runs `update_libs.py`, commits the bump to main as `github-actions[bot]` and starts the
-  workflows of the bumped libs and their dependents with `gh workflow run`.
+  workflows of the bumped libs and their dependents with `gh workflow run`. It then runs
+  `retry_builds.py`; a second cron (16:33 UTC) does only that.
 - `rebuild_list.py`: given changed libs, prints them and the libs that build them from source
   (`libs=` / `rebuild=`), keeping only libs with a top-level workflow. Used by `update-braid.yml`.
+- `retry_builds.py`: restarts Braid lib builds (and their dependents') that never got a runner
+  or weren't built since their recipe changed. Real build failures are only listed in the
+  `update-braid` run summary. `--dry-run` reports without starting anything.
 - `clean_libs.py`: deletes local build artifacts. It only reports unless `--yes` is passed.
 
 ## Releases
@@ -69,6 +73,24 @@ a new Braid lib's workflow needs it too.
 workflow (e.g. `# bump YYYY-MM-DD: <reason>`). The push triggers CI. For a workflow with
 `workflow_dispatch:`, `gh workflow run <lib>.yml --ref main` (or *Run workflow* on GitHub) does
 the same without a commit.
+
+**Check failed CI:**
+```sh
+gh run list --status failure
+gh run view <run-id> --json jobs      # which platforms failed
+gh run view <run-id> --log-failed
+```
+- *No runner:* the run says `failure`, but the job is `cancelled` with zero steps and an empty
+  log. The reason is only in its annotations (`gh api
+  repos/{owner}/{repo}/check-runs/<job-id>/annotations`: "The job was not acquired by Runner").
+  Common on macOS arm64 when GitHub is short of machines. Don't pin; `retry_builds.py` reruns
+  it twice a day, or use `gh run rerun <run-id> --failed`.
+- *Real failure:* compare the bump commit with the previous one, then follow *Upstream
+  regressions* below.
+- Platforms upload independently, so until a failed one is fixed the release holds zips from
+  mixed commits.
+- `update-braid` can be green while a build it started failed. Check the lib's own workflow.
+- The bot commits to main, so `git pull` before editing recipes.
 
 **Build locally:** `cd <lib> && chalet configure --toolchain <toolchain> && chalet bundle`.
 This produces `dist/*.zip`. Toolchains: `apple-llvm` (macOS), `llvm` (Linux), `vs-stable`
@@ -143,7 +165,9 @@ Don't patch upstream sources here to work around a regression unless asked.
   mango's codec dependencies (zstd, bzip2, lz4, deflate, lcms2, webp). Turning a codec on or
   off changes what consumers must link: ofWorks lists these libs explicitly in
   `ofworks/scripts/templates/chalet/chalet.yaml`, so update that file too. Braid links every
-  lib in the addon folder, so it doesn't need a change.
+  lib in the addon folder, so it doesn't need a change. The web `ZLIB_LIBRARY` /
+  `ZLIB_INCLUDE_DIR` defines work around a CMake 4.5.0 bug; remove them once `ubuntu-latest`
+  has CMake 4.5.1 or later.
 
 ## Don'ts
 
