@@ -33,7 +33,7 @@ externalDependencies:
     # repository: https://github.com/ofworks/zstd/
     # commit: dfdbc30b693d
     repository: https://github.com/facebook/zstd/
-    commit: "960cfc1f90fd"
+    commit: "3286d257104f"
     kind: git
 
   bzip2:
@@ -45,7 +45,7 @@ externalDependencies:
   lz4:
     repository: https://github.com/lz4/lz4
     kind: git
-    commit: "401e54b2d456"
+    commit: "e1b7b3cfe554"
 
   deflate:
     repository: https://github.com/ebiggers/libdeflate
@@ -55,13 +55,13 @@ externalDependencies:
 
   webp:
     repository: https://github.com/webmproject/libwebp
-    commit: "c8ddddc0e139"
+    commit: "b382e20d877b"
     # tag: v1.6.0
     kind: git
 
   mango:
     repository: https://github.com/t0rakka/mango
-    commit: "2924cc98a9a1"
+    commit: "1af640ee6398"
     kind: git
 
 targets:
