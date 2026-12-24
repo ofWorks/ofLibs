@@ -3,7 +3,7 @@ version: "1.0"
 externalDependencies:
   syphon:
     repository: https://github.com/Syphon/Syphon-Framework
-    commit: "f4761677a45b"
+    commit: "f13dd7e56f01"
     kind: git
 
 targets:
