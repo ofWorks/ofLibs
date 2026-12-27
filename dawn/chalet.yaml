@@ -3,7 +3,7 @@ version: "1.0"
 externalDependencies:
   dawn:
     repository: https://github.com/google/dawn.git
-    commit: "2dbf4a96a139"
+    commit: "799aeec2346f"
     kind: git
 
 targets:

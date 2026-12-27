@@ -18,7 +18,7 @@ externalDependencies:
 
   lcms2:
     repository: https://github.com/mm2/Little-CMS
-    commit: "98220431139b"
+    commit: "2083d97c885e"
     # commit: e8b6135
     # repository: https://github.com/ofworks/Little-CMS
     # commit: b6204a0f2057
@@ -45,7 +45,7 @@ externalDependencies:
   lz4:
     repository: https://github.com/lz4/lz4
     kind: git
-    commit: "e78280db4493"
+    commit: "8eeb0d22974f"
 
   deflate:
     repository: https://github.com/ebiggers/libdeflate
@@ -61,7 +61,7 @@ externalDependencies:
 
   mango:
     repository: https://github.com/t0rakka/mango
-    commit: "5c9185344784"
+    commit: "7aaa2e3cded8"
     kind: git
 
 targets:
