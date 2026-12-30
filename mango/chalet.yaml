@@ -18,7 +18,7 @@ externalDependencies:
 
   lcms2:
     repository: https://github.com/mm2/Little-CMS
-    commit: "38276728f965"
+    commit: "ca6b3aeeda08"
     # commit: e8b6135
     # repository: https://github.com/ofworks/Little-CMS
     # commit: b6204a0f2057
@@ -55,7 +55,7 @@ externalDependencies:
 
   webp:
     repository: https://github.com/webmproject/libwebp
-    commit: "2b37d62c99a4"
+    commit: "0dc5f3db818b"
     # tag: v1.6.0
     kind: git
 
