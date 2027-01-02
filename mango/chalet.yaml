@@ -61,7 +61,7 @@ externalDependencies:
 
   mango:
     repository: https://github.com/t0rakka/mango
-    commit: "2e70c50cb54c"
+    commit: "a783d856670b"
     kind: git
 
 targets:
